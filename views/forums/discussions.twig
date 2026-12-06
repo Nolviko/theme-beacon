@@ -1,0 +1,23 @@
+{#- Beacon discussions feed (theme API 1.2): question rows carry a Solved or Waiting badge. #}
+{% extends '@core/forums/discussions.twig' %}
+
+{% block discussion_row %}<li class="trow{{ discussion.unread ? ' t-unread' : '' }}">
+<span class="av c{{ (discussion.authorName ?? '')|length % 5 + 1 }}" aria-hidden="true">{{ (discussion.authorName ?? '?')|first }}</span>
+<div class="trow-main">
+<div class="trow-title">
+{% if discussion.unread %}<span class="dot" aria-hidden="true"></span>{% endif %}
+{% if discussion.prefix %}<span class="{{ discussion.prefix.class }}"><bdi>{{ discussion.prefix.label }}</bdi></span>{% endif %}
+<a href="{{ discussion.url|safe_url }}"><bdi>{{ discussion.title|censor }}</bdi></a>
+{% if discussion.unread %}<span class="chip chip-new thread-unread">{{ t('forums.show.unread') }}</span>{% endif %}
+{% if discussion.forumUrl is not null %}<a class="chip" href="{{ discussion.forumUrl|safe_url }}"><bdi>{{ discussion.forumTitle }}</bdi></a>{% endif %}
+{% for tag in discussion.tags %}<a class="chip chip-tag" href="{{ tag.url|safe_url }}">#<bdi>{{ tag.name }}</bdi></a>{% endfor %}
+{% if discussion.question %}<span class="chip {{ discussion.solved ? 'bc-ok' : 'chip-amber' }}">{{ t(discussion.solved ? 'theme.beacon.solved' : 'theme.beacon.waiting') }}</span>{% endif %}
+{% if discussion.locked %}<span class="chip">{{ t('forums.show.locked') }}</span>{% endif %}
+</div>
+{% if discussion.lastPostAt is not null %}
+<p class="meta">{% if discussion.lastPosterAvatar|default(null) %}<img class="av av-s" src="{{ discussion.lastPosterAvatar|safe_url }}" width="22" height="22" loading="lazy" alt="">{% endif %}{{ t('forums.show.activity', {author: discussion.authorName ?? t('threads.show.removed_account'), poster: discussion.lastPosterName ?? t('threads.show.removed_account'), date: discussion.lastPostAt|format_datetime}) }}</p>
+{% endif %}
+</div>
+<div class="stat"><b>{{ discussion.replies|format_number }}</b><span>{{ t('forums.show.replies', {count: discussion.replies}) }}</span></div>
+{% if discussion.views is not null %}<div class="stat"><b>{{ discussion.views|format_number }}</b><span>{{ t('forums.show.views', {count: discussion.views}) }}</span></div>{% endif %}
+</li>{% endblock %}

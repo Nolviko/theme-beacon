@@ -1,0 +1,19 @@
+{
+  "theme.beacon.hero.title": "Size nasıl yardımcı olabiliriz?",
+  "theme.beacon.hero.lead": "Önce arayın: büyük ihtimalle biri aynı şeyi sordu.",
+  "theme.beacon.hero.label": "Toplulukta ara",
+  "theme.beacon.hero.placeholder": "Sorununuzu yazın, örneğin \"şifre sıfırlama\"",
+  "theme.beacon.hero.submit": "Ara",
+  "theme.beacon.topics": "Konulara göz atın",
+  "theme.beacon.solved_count": "{count, plural, other {# çözüldü}}",
+  "theme.beacon.popular": "En çok okunan çözümler",
+  "theme.beacon.waiting_list": "Yanıt bekleyen sorular",
+  "theme.beacon.solved": "Çözüldü",
+  "theme.beacon.waiting": "Yanıt bekliyor",
+  "theme.beacon.ask.text": "Aradığınızı bulamadınız mı? Topluluğa sorun.",
+  "theme.beacon.ask.button": "Soru sor",
+  "theme.beacon.answer.title": "Kabul edilen yanıt",
+  "theme.beacon.answer.go": "Yanıta git",
+  "theme.beacon.setting.hero_title": "Ana sayfadaki arama başlığı (boşsa: \"Size nasıl yardımcı olabiliriz?\")",
+  "theme.beacon.setting.show_lists": "Ana sayfada \"En çok okunan çözümler\" ve \"Yanıt bekleyen sorular\" listelerini göster"
+}

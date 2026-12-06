@@ -1,0 +1,13 @@
+{#- Two short lists from the theme API 1.2 helpers; each list hides itself when empty. #}
+{% set popular = popular_threads(5, true) %}
+{% set waiting = unanswered_threads(5) %}
+{% if popular is not empty or waiting is not empty %}
+<div class="bc-lists">
+{% if popular is not empty %}<section class="panel bc-list" aria-labelledby="bc-popular"><h2 id="bc-popular">{{ t('theme.beacon.popular') }}</h2>
+<ul>{% for item in popular %}<li><a href="{{ item.url|safe_url }}"><bdi>{{ item.title|censor }}</bdi></a> <span class="chip bc-ok">{{ t('theme.beacon.solved') }}</span><span class="meta bc-list-meta">{{ item.views|format_number }} {{ t('forums.show.views', {count: item.views}) }} · <bdi>{{ item.forum }}</bdi></span></li>{% endfor %}</ul>
+</section>{% endif %}
+{% if waiting is not empty %}<section class="panel bc-list" aria-labelledby="bc-waiting"><h2 id="bc-waiting">{{ t('theme.beacon.waiting_list') }}</h2>
+<ul>{% for item in waiting %}<li><a href="{{ item.url|safe_url }}"><bdi>{{ item.title|censor }}</bdi></a> <span class="chip chip-amber">{{ t('theme.beacon.waiting') }}</span><span class="meta bc-list-meta"><bdi>{{ item.forum }}</bdi></span></li>{% endfor %}</ul>
+</section>{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,4 @@
+{#- "Ask the community": the new-thread page of the first question forum the reader may post in; nothing otherwise. #}
+{% set ask = null %}
+{% for forum in forums|default([]) %}{% if ask is null and not forum.category and forum.solvedCount is not null and forum.newThreadUrl is not null %}{% set ask = forum %}{% endif %}{% endfor %}
+{% if ask %}<section class="bc-ask"><p>{{ t('theme.beacon.ask.text') }}</p><a class="btn" href="{{ ask.newThreadUrl|safe_url }}">{{ t('theme.beacon.ask.button') }}</a></section>{% endif %}

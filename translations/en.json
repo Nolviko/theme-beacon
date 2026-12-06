@@ -1,0 +1,19 @@
+{
+  "theme.beacon.hero.title": "How can we help?",
+  "theme.beacon.hero.lead": "Search first: someone has probably asked the same thing.",
+  "theme.beacon.hero.label": "Search the community",
+  "theme.beacon.hero.placeholder": "Describe your problem, for example \"password reset\"",
+  "theme.beacon.hero.submit": "Search",
+  "theme.beacon.topics": "Browse topics",
+  "theme.beacon.solved_count": "{count, plural, one {# solved} other {# solved}}",
+  "theme.beacon.popular": "Most read solutions",
+  "theme.beacon.waiting_list": "Waiting for an answer",
+  "theme.beacon.solved": "Solved",
+  "theme.beacon.waiting": "Waiting",
+  "theme.beacon.ask.text": "Didn't find what you need? Ask the community.",
+  "theme.beacon.ask.button": "Ask a question",
+  "theme.beacon.answer.title": "Accepted answer",
+  "theme.beacon.answer.go": "Go to the answer",
+  "theme.beacon.setting.hero_title": "Search title on the home page (empty: \"How can we help?\")",
+  "theme.beacon.setting.show_lists": "Show \"Most read solutions\" and \"Waiting for an answer\" on the home page"
+}

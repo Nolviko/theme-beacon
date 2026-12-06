@@ -1,0 +1,22 @@
+{#- Beacon forum page (theme API 1.2): question rows carry a Solved or Waiting badge from `thread.solved`. #}
+{% extends '@core/forums/show.twig' %}
+
+{% block thread_row %}<li class="trow thread{{ thread.sticky ? ' thread-sticky' : '' }}{{ thread.moved ? ' thread-moved' : '' }}{{ thread.unread ? ' t-unread' : '' }}{{ thread.status is not null ? ' thread-' ~ thread.status : '' }}">
+<span class="av c{{ (thread.authorName ?? '')|length % 5 + 1 }}" aria-hidden="true">{{ (thread.authorName ?? '?')|first }}</span>
+<div class="trow-main">
+<div class="trow-title">
+{% if thread.unread %}<span class="dot" aria-hidden="true"></span>{% endif %}
+{% if thread.icon|default(null) %}<img class="thread-icon" src="{{ thread.icon.url|safe_url }}" width="{{ thread.icon.width }}" height="{{ thread.icon.height }}" alt="{{ thread.icon.title }}"> {% endif %}{% if thread.prefix|default(null) %}<span class="{{ thread.prefix.class }}"><bdi>{{ thread.prefix.label }}</bdi></span>{% endif %}<a href="{{ thread.url|safe_url }}">{% if thread.moved %}{{ t('forums.show.moved', {title: thread.title|censor}) }}{% else %}<bdi>{{ thread.title|censor }}</bdi>{% endif %}</a>
+{% if thread.unread %}{% if thread.unreadUrl|default(null) %}<a class="chip chip-new thread-unread" href="{{ thread.unreadUrl|safe_url }}" title="{{ t('threads.show.first_unread') }}">{{ t('forums.show.unread') }}</a>{% else %}<span class="chip chip-new thread-unread">{{ t('forums.show.unread') }}</span>{% endif %}{% endif %}
+{% if thread.question and not thread.moved %}<span class="chip {{ thread.solved ? 'bc-ok' : 'chip-amber' }}">{{ t(thread.solved ? 'theme.beacon.solved' : 'theme.beacon.waiting') }}</span>{% endif %}
+{% if thread.sticky %}<span class="chip chip-amber">{{ t('forums.show.sticky') }}</span>{% endif %}
+{% if thread.locked %}<span class="chip">{{ t('forums.show.locked') }}</span>{% endif %}
+{% if thread.status is not null %}<span class="chip chip-danger">{{ t('threads.show.marker', {status: thread.status}) }}</span>{% endif %}
+</div>
+{% if not thread.moved and thread.lastPostAt is not null %}
+<p class="meta">{% if thread.lastPosterAvatar|default(null) %}<img class="av av-s" src="{{ thread.lastPosterAvatar|safe_url }}" width="22" height="22" loading="lazy" alt="">{% endif %}{{ t('forums.show.activity', {author: thread.authorName ?? t('threads.show.removed_account'), poster: thread.lastPosterName ?? t('threads.show.removed_account'), date: thread.lastPostAt|format_datetime}) }}</p>
+{% endif %}
+</div>
+{% if thread.replies|default(null) is not null %}<div class="stat"><b>{{ thread.replies|format_number }}</b><span>{{ t('forums.show.replies', {count: thread.replies}) }}</span></div>{% endif %}
+{% if thread.views|default(null) is not null %}<div class="stat"><b>{{ thread.views|format_number }}</b><span>{{ t('forums.show.views', {count: thread.views}) }}</span></div>{% endif %}
+</li>{% endblock %}

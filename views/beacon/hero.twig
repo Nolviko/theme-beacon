@@ -1,0 +1,11 @@
+{#- Search hero: a plain GET form to the core search page (field `q`). The title is the theme setting when set. #}
+{% set custom = theme_setting('hero_title') %}
+<section class="bc-hero" aria-labelledby="bc-hero-title">
+<h1 id="bc-hero-title" dir="auto">{{ custom ? custom : t('theme.beacon.hero.title') }}</h1>
+<p class="bc-lead">{{ t('theme.beacon.hero.lead') }}</p>
+<form class="bc-search" method="get" action="{{ path('search.posts')|safe_url }}" role="search">
+<label class="visually-hidden" for="bc-q">{{ t('theme.beacon.hero.label') }}</label>
+<input id="bc-q" type="search" name="q" required maxlength="120" placeholder="{{ t('theme.beacon.hero.placeholder') }}">
+<button class="btn" type="submit">{{ t('theme.beacon.hero.submit') }}</button>
+</form>
+</section>

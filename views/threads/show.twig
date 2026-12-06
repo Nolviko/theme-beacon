@@ -1,0 +1,12 @@
+{#- Beacon thread page (theme API 1.2): a Solved badge on the title and the accepted answer in a highlighted box
+   before the posts, with a link to the post itself. `solution.html` is the core's rendered, already safe post body. #}
+{% extends '@core/threads/show.twig' %}
+
+{% block thread_header %}<nav class="crumb" aria-label="{{ t('core.nav.breadcrumb') }}"><a href="{{ forum_home_url|safe_url }}">{{ t('forums.show.back') }}</a>{% for step in trail|default([]) %}<span aria-hidden="true">/</span>{% if step.url %}<a href="{{ step.url|safe_url }}"><bdi>{{ step.title }}</bdi></a>{% else %}<span><bdi>{{ step.title }}</bdi></span>{% endif %}{% endfor %}</nav>
+<h1 dir="auto">{% if labels.prefix|default(null) %}<span class="{{ labels.prefix.class }} title-prefix"><bdi>{{ labels.prefix.label }}</bdi></span> {% endif %}{{ title|censor }}{% if solution|default(null) %} <span class="chip bc-ok">{{ t('theme.beacon.solved') }}</span>{% endif %}</h1>{% endblock %}
+
+{% block thread_solution %}{% if solution|default(null) %}<aside class="bc-answer" aria-labelledby="bc-answer-title">
+<p class="bc-answer-head"><span class="bc-answer-mark" aria-hidden="true">✔</span> <strong id="bc-answer-title">{{ t('theme.beacon.answer.title') }}</strong>{% if solution.author %} · <bdi>{{ solution.author }}</bdi>{% endif %} · <span class="meta">{{ solution.created_at|format_datetime }}</span></p>
+<div class="bc-answer-body post-body">{{ solution.html }}</div>
+<p><a href="{{ solution.url|safe_url }}">{{ t('theme.beacon.answer.go') }}</a></p>
+</aside>{% endif %}{% endblock %}

@@ -1,0 +1,37 @@
+{#- Beacon board index (theme API 1.2): a search-first help centre. The hero searches the core search page, forums
+   become topic cards with solved counts, two lists show the most read solutions and unanswered questions, and a last
+   card invites the reader to ask. Only escaped values and translation keys; no inline style (CSP). #}
+{% extends '@core/forums/index.twig' %}
+
+{% block content %}
+<div class="bc-home">
+{% include 'beacon/hero.twig' %}
+{% if csrf_token|default(null) %}<div class="quick-links bc-quick">
+<a href="{{ path('community.followed')|safe_url }}">{{ t('community.followed') }}</a>
+<a href="{{ path('community.drafts')|safe_url }}">{{ t('community.drafts') }}</a>
+<form method="post" action="{{ path('forums.read_all')|safe_url }}"><input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}"><button class="link-btn" type="submit">{{ t('forums.index.mark_all_read') }}</button></form>
+</div>{% endif %}
+{{ theme_slot('forum.list.before', {forums: forums}) }}
+<h2 class="bc-section">{{ t('theme.beacon.topics') }}</h2>
+{% if forums is empty %}<div class="panel empty"><p>{{ t('forums.index.empty') }}</p></div>
+{% else %}<ul class="forum-index bc-grid">
+{% for forum in forums %}{% if forum.category %}{{ block('category') }}{% else %}{{ block('forum_row') }}{% endif %}
+{{ theme_slot('forum.row.after', {position: loop.index}) }}
+{% endfor %}
+</ul>{% endif %}
+{{ theme_slot('forum.list.after', {forums: forums}) }}
+{% if theme_setting('show_lists') %}{% include 'beacon/lists.twig' %}{% endif %}
+{% include 'beacon/ask.twig' %}
+{% if birthdays|default([]) is not empty %}<section class="panel panel-pad birthdays" aria-labelledby="birthdays-title"><h2 id="birthdays-title">{{ t('community.birthdays') }}</h2>
+<p>{% for member in birthdays %}<a href="{{ member.url|safe_url }}"><bdi>{{ member.username }}</bdi></a>{% if member.age is not null %} ({{ member.age }}){% endif %} <span class="meta">{{ member.today ? t('community.birthday_today') : member.day }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</p></section>{% endif %}
+</div>
+{% endblock %}
+{% block category %}<li class="forum-depth-{{ forum.depth }} forum-category bc-category"><h3><bdi>{{ forum.title }}</bdi></h3></li>{% endblock %}
+
+{% block forum_row %}<li class="forum-depth-{{ forum.depth }} frow bc-card{{ forum.depth > 1 ? ' frow-sub' : '' }}">
+{% set icon = forum_icon(forum.id) %}{% if icon %}<img class="bc-card-icon" src="{{ icon|safe_url }}" width="36" height="36" alt="" loading="lazy">{% else %}<span class="bc-card-icon" aria-hidden="true">{{ forum.title|first }}</span>{% endif %}
+<h3 class="bc-card-title"><a href="{{ forum.url|safe_url }}"><bdi>{{ forum.title }}</bdi></a></h3>
+{% if forum.description|default(null) %}<p class="meta bc-card-desc" dir="auto">{{ forum.description }}</p>{% endif %}
+<p class="meta bc-card-stats">{{ t('forums.index.threads', {count: forum.threadCount}) }}{% if forum.solvedCount is not null %} · <span class="bc-solved-count">{{ t('theme.beacon.solved_count', {count: forum.solvedCount}) }}</span>{% endif %}</p>
+{% if forum.subforums|default([]) is not empty %}<p class="meta subforum-links">{% for child in forum.subforums %}<a href="{{ child.url|safe_url }}"><bdi>{{ child.title }}</bdi></a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</li>{% endblock %}

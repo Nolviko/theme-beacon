@@ -1,0 +1,30 @@
+{
+  "id": "beacon",
+  "parent": "default",
+  "version": "1.0.0",
+  "engine": 1,
+  "minimum_php": "8.2.35",
+  "requires": ">=1.0.0-rc.4",
+  "assets": [
+    "beacon.css"
+  ],
+  "slots": [],
+  "upstream": {
+    "forums/index.twig": "52f889ae4d966b3184642e18ead3e5b8fa8b75774c776d42b845c110f1eaef6b",
+    "forums/show.twig": "d6f66ff22b5ffc673c23e3fd15799ac65474bc430d93ee461c154fbcfe961486",
+    "forums/discussions.twig": "be8467ba8a10233a279b13b991a7e8afee5b6f5aa6b5ba413f12eb1ee5be65dc",
+    "threads/show.twig": "d7d3324178c3fdc492ff72de138473be317d7ae712f43a1df7dab04fa925f504",
+    "beacon/hero.twig": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "beacon/lists.twig": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "beacon/ask.twig": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "translations": [
+    "en",
+    "tr"
+  ],
+  "settings": {
+    "hero_title": {"type": "short_text", "default": "", "label": "theme.beacon.setting.hero_title"},
+    "show_lists": {"type": "boolean", "default": true, "label": "theme.beacon.setting.show_lists"}
+  },
+  "repository": "Nolviko/theme-beacon"
+}

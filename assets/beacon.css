@@ -1,0 +1,88 @@
+/* Beacon 1.0.0 (2026-12-07): a calm help-centre look for support communities. Colours come from tokens.json (and the
+   site accent); light and dark mode, right-to-left scripts, reduced motion and forced colours are respected. */
+:root {
+  --bc-ok-soft: #dcf5e8;
+  --bc-ok-text: #11683f;
+  --bc-answer-line: #7cc8b4;
+  --bc-shadow: 0 8px 24px color-mix(in srgb, var(--theme-ink) 10%, transparent);
+}
+html[data-appearance="dark"] { --bc-ok-soft: #0f2e1f; --bc-ok-text: #86dfae; --bc-answer-line: #2f7d68; }
+@media (prefers-color-scheme: dark) {
+  html[data-appearance="system"] { --bc-ok-soft: #0f2e1f; --bc-ok-text: #86dfae; --bc-answer-line: #2f7d68; }
+}
+body { background: var(--theme-paper); }
+.btn, button, input { border-radius: 8px; }
+
+/* Home: search hero, topic cards, two lists and the ask card. */
+.bc-home { display: grid; gap: var(--theme-spacing); }
+.bc-hero {
+  padding: 2.5rem 1.25rem; border-radius: var(--theme-radius); text-align: center; color: var(--theme-accent-ink);
+  background: linear-gradient(135deg, var(--theme-accent), color-mix(in srgb, var(--theme-accent) 70%, #7fb2ff));
+}
+.bc-hero h1 { margin: 0 0 .35rem; color: inherit; font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+.bc-lead { margin: 0 0 1.25rem; opacity: .92; }
+.bc-search {
+  display: flex; gap: .5rem; max-width: 36rem; margin: 0 auto; padding: .4rem; border-radius: 12px;
+  background: var(--theme-surface); box-shadow: var(--bc-shadow);
+}
+.bc-search input { flex: 1; min-width: 0; border: 0; padding: .6rem .75rem; background: transparent; color: var(--theme-ink); }
+.bc-search input:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 2px; }
+.bc-quick { justify-content: flex-end; }
+.bc-section { margin: .5rem 0 0; font-size: 1.15rem; }
+.bc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+.bc-grid .bc-category { grid-column: 1 / -1; padding: .5rem 0 0; border: 0; background: none; }
+.bc-grid .bc-category h3 { margin: 0; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--theme-muted); }
+.bc-card {
+  display: block; padding: 1rem; border: 1px solid color-mix(in srgb, var(--theme-border) 40%, transparent);
+  border-radius: var(--theme-radius); background: var(--theme-surface); transition: box-shadow .15s, transform .15s;
+}
+.bc-card:hover, .bc-card:focus-within { box-shadow: var(--bc-shadow); transform: translateY(-1px); }
+.bc-card-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: .5rem; border-radius: 10px;
+  object-fit: cover; font-weight: 700; color: var(--theme-accent);
+  background: color-mix(in srgb, var(--theme-accent) 14%, var(--theme-surface));
+}
+.bc-card-title { margin: 0 0 .25rem; font-size: 1.05rem; }
+.bc-card-title a { color: var(--theme-ink); text-decoration: none; }
+.bc-card-title a::after { content: ""; position: absolute; inset: 0; }
+.bc-card { position: relative; }
+.bc-card .subforum-links a { position: relative; z-index: 1; }
+.bc-card-desc, .bc-card-stats { margin: 0 0 .25rem; }
+.bc-solved-count { color: var(--bc-ok-text); font-weight: 600; }
+.bc-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .75rem; }
+.bc-list { padding: .75rem 1rem; }
+.bc-list h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.bc-list ul { margin: 0; padding: 0; list-style: none; }
+.bc-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .45rem 0; border-top: 1px solid color-mix(in srgb, var(--theme-border) 25%, transparent); }
+.bc-list li:first-child { border-top: 0; }
+.bc-list li > a { flex: 1 1 12rem; }
+.bc-list-meta { flex-basis: 100%; }
+.bc-ask {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--theme-accent) 55%, transparent); border-radius: var(--theme-radius);
+  background: var(--theme-surface); text-align: center;
+}
+.bc-ask p { margin: 0; }
+
+/* Badges and the accepted answer. */
+.chip.bc-ok { background: var(--bc-ok-soft); color: var(--bc-ok-text); }
+.bc-answer {
+  margin: 0 0 var(--theme-spacing); padding: 1rem 1.25rem; border: 1px solid var(--bc-answer-line);
+  border-inline-start-width: 4px; border-radius: var(--theme-radius); background: color-mix(in srgb, var(--bc-ok-soft) 60%, var(--theme-surface));
+}
+.bc-answer-head { margin: 0 0 .5rem; }
+.bc-answer-mark { color: var(--bc-ok-text); }
+.bc-answer-body { max-height: 22rem; overflow: auto; }
+
+@media (max-width: 640px) {
+  .bc-hero { padding: 1.75rem 1rem; }
+  .bc-search { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-card { transition: none; }
+  .bc-card:hover, .bc-card:focus-within { transform: none; }
+}
+@media (forced-colors: active) {
+  .bc-hero { border: 1px solid CanvasText; }
+  .chip.bc-ok, .bc-answer { border: 1px solid CanvasText; }
+}
